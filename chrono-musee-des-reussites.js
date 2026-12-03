@@ -8,10 +8,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
 
   /* ---------- content ---------- */
-  const C = (x, y, r) =>
-    `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  const O = (x, y, rx, ry) =>
-    `M${x - rx} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0`;
+  const C = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  const O = (x, y, rx, ry) => `M${x - rx} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0`;
   const R = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
   const G = {
     agent:
@@ -24,21 +22,17 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       C(53, 31, 4) +
       C(67, 31, 4) +
       R(34, 54, 52, 38) +
-      "M60 46v8M34 64H20v22M86 64h14v22M48 92v18M72 92v18",
-    exo:
-      C(60, 16, 8) +
-      "M60 24v36M40 36h40M40 36l-6 30M80 36l6 30M50 60l-6 26v24M70 60l6 26v24M44 86h32",
-    farm:
-      R(20, 18, 80, 86) +
-      "M20 46h80M20 75h80M38 46c0-10 8-16 14-16 0 9-5 16-14 16zM68 75c0-10 8-16 14-16 0 9-5 16-14 16zM44 104c0-10 8-16 14-16 0 9-5 16-14 16z",
-    brain:
-      "M60 18c-14 0-24 8-24 20-10 2-16 10-14 20 2 8 8 12 14 12 0 12 10 22 24 22s24-10 24-22c6 0 12-4 14-12 2-10-4-18-14-20 0-12-10-20-24-20zM60 18v74M44 42c6 0 10 4 10 10M76 42c-6 0-10 4-10 10M44 70c6 0 10-4 10-10M76 70c-6 0-10-4-10-10",
-    wave: "M12 60h18l8-24 12 48 10-36 8 24 8-12h32" + O(60, 60, 50, 46),
-    translate:
-      "M12 20h52v34H34l-12 10V54H12zM56 60h52v34h-10v12L86 94H56z M26 37h24M70 77h24",
+        "M60 46v8M34 64H20v22M86 64h14v22M48 92v18M72 92v18",
+    exo: C(60, 16, 8) +
+        "M60 24v36M40 36h40M40 36l-6 30M80 36l6 30M50 60l-6 26v24M70 60l6 26v24M44 86h32",
+    farm: R(20, 18, 80, 86) +
+        "M20 46h80M20 75h80M38 46c0-10 8-16 14-16 0 9-5 16-14 16zM68 75c0-10 8-16 14-16 0 9-5 16-14 16zM44 104c0-10 8-16 14-16 0 9-5 16-14 16z",
+    brain: "M60 18c-14 0-24 8-24 20-10 2-16 10-14 20 2 8 8 12 14 12 0 12 10 22 24 22s24-10 24-22c6 0 12-4 14-12 2-10-4-18-14-20 0-12-10-20-24-20zM60 18v74M44 42c6 0 10 4 10 10M76 42c-6 0-10 4-10 10M44 70c6 0 10-4 10-10M76 70c-6 0-10-4-10-10",
+    wave: "M12 60h18l8-24 12 48 10-36 8 24 8-12h32" +
+        O(60, 60, 50, 46),
+    translate: "M12 20h52v34H34l-12 10V54H12zM56 60h52v34h-10v12L86 94H56z M26 37h24M70 77h24",
     drop: "M60 12c18 26 28 42 28 58a28 28 0 0 1-56 0c0-16 10-32 28-58zM46 74a14 14 0 0 0 14 14",
-    cloud:
-      "M30 70a18 18 0 0 1 4-35 24 24 0 0 1 46-4 18 18 0 0 1 10 39zM36 84v10M52 84v18M68 84v10M84 84v18",
+    cloud: "M30 70a18 18 0 0 1 4-35 24 24 0 0 1 46-4 18 18 0 0 1 10 39zM36 84v10M52 84v18M68 84v10M84 84v18",
     qubit: C(60, 60, 40) + O(60, 60, 40, 12) + "M60 60l20-28" + C(80, 32, 4),
     molecule:
       C(60, 60, 10) +
@@ -102,44 +96,52 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2026,
       c: "#ffb86b",
       g: "agent",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Les agents prennent le relais",
         "Les assistants IA ne se contentent plus de répondre : ils agissent, planifient et terminent des tâches entières.",
       ],
-      en: [
+      en: [ // Version anglaise
         "Agents take over the busywork",
         "AI assistants stop just answering: they act, plan and finish whole tasks.",
       ],
       items: [
+          /*
+          * Les informations complémentaires (les cartes sous le big titre),
+          */
         {
           g: "agent",
-          fr: [
+          fr: [ // Version française
             "Agents autonomes",
             "Ils réservent, codent, comparent et relancent vos dossiers pendant des jours, en ne demandant votre avis qu’aux moments clés.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Autonomous agents",
             "They book, code, compare and follow up for days, checking in only at the moments that matter.",
           ],
         },
         {
           g: "glasses",
-          fr: [
+          fr: [ // Version française
             "Lunettes augmentées",
             "Des montures légères affichent traduction, itinéraire et notes directement dans le champ de vision.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Augmented glasses",
             "Lightweight frames show translation, directions and notes right in your field of view.",
           ],
         },
         {
           g: "battery",
-          fr: [
+          fr: [ // Version française
             "Stockage sodium-ion",
             "Des batteries sans lithium, moins chères, stabilisent les réseaux solaires et éoliens.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Sodium-ion storage",
             "Cheaper, lithium-free batteries steady solar and wind grids.",
           ],
@@ -150,44 +152,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2028,
       c: "#7ee0c3",
       g: "robot",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Le robot quitte l’usine",
         "Les humanoïdes apprennent les gestes du quotidien en observant les humains.",
       ],
-      en: [
+      en: [ // Version anglaise
         "Robots leave the factory",
         "Humanoids learn everyday skills by watching people.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "robot",
-          fr: [
+          fr: [ // Version française
             "Humanoïde domestique",
             "Il plie le linge, range la vaisselle et apprend une nouvelle tâche après quelques démonstrations.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Household humanoid",
             "It folds laundry, clears dishes and learns a new chore from a few demonstrations.",
           ],
         },
         {
           g: "exo",
-          fr: [
+          fr: [ // Version française
             "Exosquelettes de soin",
             "Des combinaisons souples redonnent de la force aux soignants et aux personnes âgées.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Care exoskeletons",
             "Soft suits give strength back to caregivers and older people.",
           ],
         },
         {
           g: "farm",
-          fr: [
+          fr: [ // Version française
             "Fermes verticales autonomes",
             "Des tours cultivées par des robots produisent des légumes au cœur des villes.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Autonomous vertical farms",
             "Robot-tended towers grow vegetables in the middle of cities.",
           ],
@@ -198,44 +210,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2030,
       c: "#c9a0ff",
       g: "brain",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Penser, c’est cliquer",
         "Les interfaces cerveau-machine sortent des laboratoires et redonnent la parole aux patients.",
       ],
-      en: [
+      en: [ // Version anglaise
         "Think to click",
         "Brain–computer interfaces leave the lab and give patients their voice back.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "brain",
-          fr: [
+          fr: [ // Version française
             "Implant de la parole",
             "Un implant traduit l’intention de parler en voix de synthèse pour les patients paralysés.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Speech implant",
             "An implant turns the intention to speak into a synthetic voice for paralysed patients.",
           ],
         },
         {
           g: "wave",
-          fr: [
+          fr: [ // Version française
             "Casque non invasif",
             "Un bandeau lit l’attention et la fatigue pour adapter l’écran et la lumière.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Non-invasive headset",
             "A headband reads focus and fatigue to adapt screens and lighting.",
           ],
         },
         {
           g: "translate",
-          fr: [
+          fr: [ // Version française
             "Traduction universelle",
             "Des oreillettes traduisent une conversation en temps réel, avec la voix de chacun.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Universal translation",
             "Earbuds translate a conversation live, in each speaker’s own voice.",
           ],
@@ -246,44 +268,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2031,
       c: "#5ec8ff",
       g: "drop",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "L’eau pour tous",
         "Le dessalement solaire à bas coût apporte l’eau potable aux régions les plus arides.",
       ],
-      en: [
+      en: [ // Version anglaise
         "Water for everyone",
         "Low-cost solar desalination brings drinking water to the driest regions.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "drop",
-          fr: [
+          fr: [ // Version française
             "Dessalement solaire",
             "Des membranes alimentées par le soleil rendent l’eau de mer potable pour quelques centimes.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Solar desalination",
             "Sun-powered membranes make seawater drinkable for a few cents.",
           ],
         },
         {
           g: "cloud",
-          fr: [
+          fr: [ // Version française
             "Capteurs de brume",
             "Des filets intelligents récoltent l’humidité de l’air le long des déserts côtiers.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Fog harvesters",
             "Smart nets pull moisture from the air along desert coasts.",
           ],
         },
         {
           g: "farm",
-          fr: [
+          fr: [ // Version française
             "Irrigation de précision",
             "Des capteurs dans le sol divisent par deux l’eau utilisée par l’agriculture.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Precision irrigation",
             "Soil sensors halve the water used by farming.",
           ],
@@ -294,44 +326,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2033,
       c: "#6be4ff",
       g: "qubit",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "L’avantage quantique",
         "Un ordinateur quantique corrigé résout un problème de chimie hors de portée des supercalculateurs.",
       ],
-      en: [
+      en: [ // Version anglaise
         "Quantum advantage",
         "An error-corrected quantum computer solves a chemistry problem no supercomputer can.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "qubit",
-          fr: [
+          fr: [ // Version française
             "Qubits logiques",
             "Des milliers de qubits physiques forment enfin des qubits logiques fiables.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Logical qubits",
             "Thousands of physical qubits finally form reliable logical qubits.",
           ],
         },
         {
           g: "molecule",
-          fr: [
+          fr: [ // Version française
             "Le catalyseur parfait",
             "Une molécule simulée rend la fabrication d’engrais bien moins gourmande en énergie.",
           ],
-          en: [
+          en: [ // Version anglaise
             "The perfect catalyst",
             "A simulated molecule makes fertiliser production far less energy-hungry.",
           ],
         },
         {
           g: "lock",
-          fr: [
+          fr: [ // Version française
             "Cryptographie post-quantique",
             "Banques, messageries et États ont migré vers des chiffrements résistants au quantique.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Post-quantum cryptography",
             "Banks, messaging apps and governments have moved to quantum-safe encryption.",
           ],
@@ -342,44 +384,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2035,
       c: "#ffd36b",
       g: "fusion",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Une étoile sur le réseau",
         "Une centrale pilote à fusion injecte pour la première fois de l’électricité sur le réseau.",
       ],
-      en: [
+      en: [ // Version anglaise
         "A star on the grid",
         "A pilot fusion plant feeds electricity into the grid for the first time.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "fusion",
-          fr: [
+          fr: [ // Version française
             "Centrale pilote",
             "Un plasma à plus de 100 millions de degrés, confiné pendant des heures.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Pilot plant",
             "A plasma above 100 million degrees, held for hours.",
           ],
         },
         {
           g: "magnet",
-          fr: [
+          fr: [ // Version française
             "Supraconducteurs chauds",
             "Des aimants plus compacts rendent les réacteurs plus petits et moins chers.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Warm superconductors",
             "More compact magnets make reactors smaller and cheaper.",
           ],
         },
         {
           g: "grid",
-          fr: [
+          fr: [ // Version française
             "Réseau bas carbone",
             "Plusieurs pays produisent toute leur électricité sans émissions fossiles.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Low-carbon grid",
             "Several countries generate all their power without fossil emissions.",
           ],
@@ -390,44 +442,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2036,
       c: "#ff7a8a",
       g: "syringe",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "La fin du paludisme",
         "Vaccins, prévention et surveillance par satellite éliminent le paludisme de régions entières.",
       ],
-      en: [
+      en: [ // Version anglaise
         "The end of malaria",
         "Vaccines, prevention and satellite tracking wipe out malaria across whole regions.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "syringe",
-          fr: [
+          fr: [ // Version française
             "Vaccin nouvelle génération",
             "Une seule dose protège les enfants pendant des années.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Next-generation vaccine",
             "A single dose protects children for years.",
           ],
         },
         {
           g: "sat",
-          fr: [
+          fr: [ // Version française
             "Alerte par satellite",
             "Les zones à risque sont repérées avant même l’arrivée des moustiques.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Satellite early warning",
             "Risk zones are spotted before the mosquitoes even arrive.",
           ],
         },
         {
           g: "heart",
-          fr: [
+          fr: [ // Version française
             "Soins de proximité",
             "Des agents de santé équipés de diagnostics de poche dans chaque village.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Community care",
             "Health workers with pocket diagnostics in every village.",
           ],
@@ -438,44 +500,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2038,
       c: "#9fb4ff",
       g: "dome",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Habiter la Lune",
         "Une base permanente et internationale s’installe près du pôle Sud lunaire.",
       ],
-      en: [
+      en: [ // Version anglaise
         "Living on the Moon",
         "A permanent international base opens near the lunar south pole.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "dome",
-          fr: [
+          fr: [ // Version française
             "Base polaire",
             "Des modules enterrés sous le régolithe protègent l’équipage des radiations.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Polar base",
             "Modules buried under regolith shield the crew from radiation.",
           ],
         },
         {
           g: "drop",
-          fr: [
+          fr: [ // Version française
             "Eau de glace",
             "La glace des cratères fournit eau potable, oxygène et carburant.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Ice into water",
             "Crater ice provides drinking water, oxygen and fuel.",
           ],
         },
         {
           g: "dish",
-          fr: [
+          fr: [ // Version française
             "Télescope de la face cachée",
             "Une antenne radio géante écoute l’univers, à l’abri du bruit terrestre.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Far-side telescope",
             "A giant radio dish listens to the universe, shielded from Earth’s noise.",
           ],
@@ -486,44 +558,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2040,
       c: "#7cf29a",
       g: "tree",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Le grand virage",
         "Les émissions mondiales reculent enfin chaque année, et les forêts regagnent du terrain.",
       ],
-      en: [
+      en: [ // Version anglaise
         "The great turn",
         "Global emissions finally fall every year, and forests win back ground.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "tree",
-          fr: [
+          fr: [ // Version française
             "Reforestation par drones",
             "Des drones replantent des millions d’arbres sur les terres brûlées.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Drone reforestation",
             "Drones replant millions of trees on burnt land.",
           ],
         },
         {
           g: "fish",
-          fr: [
+          fr: [ // Version française
             "Océans protégés",
             "Un tiers des océans devient réserve ; les populations de poissons remontent.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Protected oceans",
             "A third of the oceans become reserves; fish populations recover.",
           ],
         },
         {
           g: "city",
-          fr: [
+          fr: [ // Version française
             "Villes à carbone négatif",
             "Béton et façades captent plus de CO₂ que la ville n’en émet.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Carbon-negative cities",
             "Concrete and façades absorb more CO₂ than the city emits.",
           ],
@@ -534,44 +616,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2042,
       c: "#ff9de2",
       g: "twin",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Le corps jumeau",
         "Chaque patient possède un double numérique pour tester un traitement avant de le prendre.",
       ],
-      en: [
+      en: [ // Version anglaise
         "The twin body",
         "Every patient has a digital double to test a treatment before taking it.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "twin",
-          fr: [
+          fr: [ // Version française
             "Jumeau numérique",
             "Un modèle de vos organes prédit l’effet d’un médicament sur vous, pas sur la moyenne.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Digital twin",
             "A model of your organs predicts how a drug affects you, not the average patient.",
           ],
         },
         {
           g: "dna",
-          fr: [
+          fr: [ // Version française
             "Vaccins anticancer sur mesure",
             "Un vaccin conçu à partir de la tumeur de chaque patient, produit en quelques jours.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Personal cancer vaccines",
             "A vaccine designed from each patient’s tumour, made in days.",
           ],
         },
         {
           g: "heart",
-          fr: [
+          fr: [ // Version française
             "Organes imprimés",
             "Les premiers tissus imprimés en 3D remplacent des greffes en attente.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Printed organs",
             "The first 3D-printed tissues replace transplants on waiting lists.",
           ],
@@ -582,44 +674,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2044,
       c: "#ffcf5e",
       g: "book",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Un tuteur pour chaque enfant",
         "Chaque élève dispose d’un tuteur IA qui s’adapte à son rythme, dans sa langue.",
       ],
-      en: [
+      en: [ // Version anglaise
         "A tutor for every child",
         "Every pupil has an AI tutor that adapts to their pace, in their own language.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "book",
-          fr: [
+          fr: [ // Version française
             "Tuteur personnel",
             "Il explique autrement quand on bloque, sans jamais se lasser, et laisse l’enseignant guider la classe.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Personal tutor",
             "It explains differently when you’re stuck, never tires, and leaves the teacher free to guide the class.",
           ],
         },
         {
           g: "translate",
-          fr: [
+          fr: [ // Version française
             "Savoir sans frontières",
             "Les cours des universités sont traduits en direct dans des centaines de langues.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Knowledge without borders",
             "University courses are translated live into hundreds of languages.",
           ],
         },
         {
           g: "signal",
-          fr: [
+          fr: [ // Version française
             "Internet partout",
             "Des constellations de satellites relient les dernières écoles isolées.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Internet everywhere",
             "Satellite constellations connect the last isolated schools.",
           ],
@@ -630,44 +732,54 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       y: 2046,
       c: "#ff8a6b",
       g: "mars",
-      fr: [
+
+      /*
+      * Description de "l'evenement" principal
+      */
+
+      fr: [ // Version française
         "Premiers pas sur Mars",
         "Un équipage humain se pose sur Mars, sous les yeux de toute la planète.",
       ],
-      en: [
+      en: [ // Version anglaise
         "First steps on Mars",
         "A human crew lands on Mars, watched by the whole planet.",
       ],
       items: [
+
+        /*
+        * Les informations complémentaires (les cartes sous le big titre),
+        */
+
         {
           g: "mars",
-          fr: [
+          fr: [ // Version française
             "Équipage martien",
             "Quatre astronautes de quatre pays vivent un an et demi à la surface avant la fenêtre de retour.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Martian crew",
             "Four astronauts from four countries spend a year and a half on the surface before the return window.",
           ],
         },
         {
           g: "flask",
-          fr: [
+          fr: [ // Version française
             "Carburant local",
             "Le CO₂ de l’atmosphère et la glace du sol produisent le carburant du retour.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Local fuel",
             "Atmospheric CO₂ and ground ice are turned into the fuel to fly home.",
           ],
         },
         {
           g: "greenhouse",
-          fr: [
+          fr: [ // Version française
             "Serre martienne",
             "Les premières salades cultivées sur une autre planète.",
           ],
-          en: [
+          en: [ // Version anglaise
             "Martian greenhouse",
             "The first salads grown on another planet.",
           ],
@@ -679,11 +791,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     fr: {
       brand: "Musée des réussites · 2026 → 2046",
       sub: "Musée des réussites de l’humanité · 2026 → 2046",
-      story:
-        "Vous revenez de 2046. Pendant quelques minutes, vous avez vu ce que l’humanité allait réussir. Vos souvenirs s’effacent déjà : venez les voir avant qu’il ne soit trop tard.",
+      story: "Vous revenez de 2046. Pendant quelques minutes, vous avez vu ce que l’humanité allait réussir. Vos souvenirs s’effacent déjà : venez les voir avant qu’il ne soit trop tard.",
       go: "Entrer au musée",
-      hintK:
-        "Faites défiler ou <kbd>W</kbd> <kbd>S</kbd> pour avancer · cliquez un tableau pour entrer",
+      hintK: "Faites défiler ou <kbd>W</kbd> <kbd>S</kbd> pour avancer · cliquez un tableau pour entrer",
       hintT: "Glissez pour avancer · touchez un tableau",
       tour: "Visite guidée",
       tourStop: "Arrêter",
