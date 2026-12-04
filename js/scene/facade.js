@@ -94,7 +94,7 @@ export function drawFacadeSign() {
 }
 
 // --- les deux battants, chacun monté sur un pivot ---
-const leafTexture = canvasTexture(256, 832, (ctx, w, h) => {
+const leafTexture = [canvasTexture(256, 832, (ctx, w, h) => {
   const g = ctx.createLinearGradient(0, 0, w, 0);
   g.addColorStop(0, "#3b2c1d");
   g.addColorStop(0.5, "#4b3923");
@@ -102,20 +102,53 @@ const leafTexture = canvasTexture(256, 832, (ctx, w, h) => {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   ctx.strokeStyle = "#c9a46a";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(22, h * 0.35, w - 44, h * 0.6);
+  ctx.lineWidth = 20;
+  // ctx.strokeRect(22, h * 0.35, w - 44, h * 0.6);
+  ctx.strokeRect(0, 0, w, h);
   ctx.strokeStyle = "#c9a46a66";
   ctx.lineWidth = 2;
-  for (let y = h * 0.4; y < h * 0.93; y += 34) {
+  // for (let y = h * 0.4; y < h * 0.93; y += 34) {
+  for (let y = 0; y < h; y += 64) {
     ctx.beginPath();
-    ctx.moveTo(36, y);
-    ctx.lineTo(w - 36, y);
+    // ctx.moveTo(36, y);
+    // ctx.lineTo(w - 36, y);
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
     ctx.stroke();
   }
   ctx.fillStyle = "#f2d59c";
-  ctx.fillRect(w * 0.86, h * (1 - 1.6 / 5.2), 10, h * 0.12);
-}, [1 / 1.6, 1 / 5.2]);
+  // ctx.fillRect(w * 0.86, h * (1 - 1.6 / 5.2), 10, h * 0.12);
+  ctx.fillRect(w * 0.8, h * 0.65, 10, h * 0.12);
+}, [1 / 1.6, 1 / 5.2]),
+canvasTexture(256, 832, (ctx, w, h) => {
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, "#3b2c1d");
+  g.addColorStop(0.5, "#4b3923");
+  g.addColorStop(1, "#2b2015");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = "#c9a46a";
+  ctx.lineWidth = 20;
+  // ctx.strokeRect(22, h * 0.35, w - 44, h * 0.6);
+  ctx.strokeRect(0, 0, w, h);
+  ctx.strokeStyle = "#c9a46a66";
+  ctx.lineWidth = 2;
+  // for (let y = h * 0.4; y < h * 0.93; y += 34) {
+  for (let y = 0; y < h; y += 64) {
+    ctx.beginPath();
+    // ctx.moveTo(36, y);
+    // ctx.lineTo(w - 36, y);
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#f2d59c";
+  // ctx.fillRect(w * 0.86, h * (1 - 1.6 / 5.2), 10, h * 0.12);
+  ctx.fillRect(w * 0.2 - 10, h * 0.65, 10, h * 0.12);
+}, [1 / 1.6, 1 / 5.2])];
 
+
+var flip = 0;
 const leaves = [1, -1].map((dir) => {
   const shape = new THREE.Shape();
   shape.moveTo(0, 0);
@@ -127,7 +160,9 @@ const leaves = [1, -1].map((dir) => {
   geometry.translate(0, 0, -0.04);
   const pivot = new THREE.Group();
   pivot.position.set(-dir * DOOR_HALF, 0, 0);
-  addMesh(geometry, new THREE.MeshLambertMaterial({ map: leafTexture, color: 0xffe2c0 }), 0, 0, 0, pivot);
+  var texture = leafTexture[flip];
+  flip = 1;
+  addMesh(geometry, new THREE.MeshLambertMaterial({ map: texture, color: 0xffe2c0 }), 0, 0, 0, pivot);
   scene.add(pivot);
   return { pivot, dir };
 });
