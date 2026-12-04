@@ -1,0 +1,58 @@
+/* Adaptations mobile (chargé en dernier) */
+
+@media(max-width:700px) {
+  #mascot {
+     top: 68px;
+     left: 10px;
+     width: min(340px, calc(100vw - 20px))
+  }
+
+  #mascot-avatar {
+     width: 44px;
+     height: 44px
+  }
+
+  #tl span {
+     display: none
+  }
+
+  #tl {
+     right: 6px
+  }
+
+  #hud {
+     flex-wrap: wrap;
+     gap: 8px 14px
+  }
+
+  #hud button {
+     width: 100%
+  }
+
+  #brand small, .lbl {
+     display: none
+  }
+
+  .kb {
+     display: none
+  }
+
+  .pill {
+     padding: 0 12px
+  }
+
+  #brand b {
+     font-size: 15px
+  }
+
+  #tools {
+     right: 10px;
+     gap: 6px
+  }
+}
+
+@media(min-width:701px) {
+  .tc {
+     display: none
+  }
+}

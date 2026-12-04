@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CHRONO — Musée des réussites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/chrome.css" />
+    <link rel="stylesheet" href="css/mascot.css" />
+    <link rel="stylesheet" href="css/intro.css" />
+    <link rel="stylesheet" href="css/sheets.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Scène 3D, et zone de défilement qui fait avancer la caméra -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="scroller"></div>
+    <!-- Interface fixe : progression, marque, outils, frise, aide -->
+    <div class="ui" id="bar"></div>
+    <header class="ui" id="brand">
+      <div><b>CHRONO</b><small data-t="brand"></small></div>
+    </header>
+    <div class="ui" id="tools">
+      <button class="pill" id="tour" aria-pressed="false">
+        <span aria-hidden="true">▶</span><span class="lbl" data-t="tour"></span>
+      </button>
+      <button class="pill" id="plainBtn">
+        <span aria-hidden="true">≡</span
+        ><span class="lbl" data-t="plain"></span>
+      </button>
+      <div id="lang" role="group" aria-label="Langue / Language">
+        <button data-l="fr" aria-pressed="true">FR</button
+        ><button data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="ui" id="tl" aria-label="Timeline"></nav>
+    <div class="ui" id="hint">
+      <span class="kb" data-t="hintK"></span
+      ><span class="tc" data-t="hintT"></span>
+    </div>
+    <!-- Mascotte-guide -->
+    <aside class="ui" id="mascot" aria-label="Compagnon du musée" hidden>
+      <button
+        id="mascot-avatar"
+        type="button"
+        aria-expanded="true"
+        aria-label="Ouvrir El Gato, chat de bibliothèque"
+      >
+        <canvas id="mascot-avatar-still" aria-hidden="true"></canvas>
+        <img id="mascot-avatar-gif" src="assets/gifs/oo_ee_e_a.gif" alt="" />
+      </button>
+      <div class="mascot-card">
+        <div class="mascot-head">
+          <div>
+            <strong id="mascot-name"></strong>
+            <span id="mascot-kind"></span>
+          </div>
+          <button id="mascot-settings" type="button" aria-expanded="false"></button>
+          <button id="mascot-collapse" type="button" aria-expanded="true"></button>
+        </div>
+        <div class="mascot-modes" role="group" aria-label="Modes">
+          <button id="mascot-mode-infos" type="button" aria-pressed="true"></button>
+          <button id="mascot-mode-intox" type="button" aria-pressed="false"></button>
+        </div>
+        <div id="mascot-infos-pane">
+          <p id="mascot-message" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button id="mascot-action" type="button" hidden></button>
+        </div>
+        <div id="mascot-intox-pane" hidden>
+          <textarea id="mascot-intox-input" rows="4"></textarea>
+          <div class="intox-demos">
+            <span id="mascot-intox-demos-label"></span>
+            <button id="intox-demo-fiable" type="button"></button>
+            <button id="intox-demo-intox" type="button"></button>
+            <button id="intox-demo-incertain" type="button"></button>
+          </div>
+          <button id="mascot-intox-submit" type="button"></button>
+          <div id="mascot-intox-result" aria-live="polite" hidden></div>
+        </div>
+        <div id="mascot-settings-panel" hidden>
+          <label for="mascot-level" id="mascot-level-label"></label>
+          <input id="mascot-level" type="range" min="0" max="2" step="1" value="1" />
+          <div class="mascot-levels" aria-hidden="true">
+            <span id="mascot-level-0"></span>
+            <span id="mascot-level-1"></span>
+            <span id="mascot-level-2"></span>
+          </div>
+          <button id="mascot-mute" type="button" aria-pressed="false"></button>
+          <button id="mascot-ooeeaa" type="button"></button>
+        </div>
+      </div>
+    </aside>
+    <!-- Panneau de la salle devant soi -->
+    <div class="ui" id="hud" aria-live="polite">
+      <div class="y num"></div>
+      <div style="flex: 1">
+        <h2></h2>
+        <p></p>
+      </div>
+      <button id="enter"></button>
+    </div>
+    <!-- Écran d'accueil -->
+    <div id="intro">
+      <div class="box">
+        <b>CHRONO</b>
+        <div class="sub" data-t="sub">
+          Musée des réussites de l’humanité · 2026 → 2046
+        </div>
+        <p data-t="story"></p>
+        <button id="go" disabled data-t="go">Entrer au musée</button
+        ><span id="status">Chargement…</span>
+      </div>
+    </div>
+
+    <!-- Salle d'archive (les cartes d'une année) -->
+    <section id="arc" class="sheet" role="dialog" aria-modal="true">
+      <button class="close" id="close" data-t="close"></button>
+      <div class="wrap">
+        <div class="top">
+          <h2 id="aT"></h2>
+          <p class="lead" id="aL"></p>
+        </div>
+        <!-- scène interactive : les particules forment l'année ou une œuvre -->
+        <canvas id="stage" role="img"></canvas>
+        <p class="stage-hint" data-t="stageHint"></p>
+        <div id="works" role="group"></div>
+        <p id="caption" aria-live="polite"></p>
+        <div class="nav">
+          <button id="prevY" data-t="prevY"></button
+          ><button id="nextY" data-t="nextY"></button>
+        </div>
+        <p class="note" data-t="note"></p>
+      </div>
+    </section>
+    <!-- Version texte, utilisable sans 3D -->
+    <section
+      id="plain"
+      class="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pT"
+    >
+      <button class="close" id="closePlain" data-t="closePlain"></button>
+      <div class="wrap">
+        <h2 id="pT" data-t="sub"></h2>
+        <p class="lead" data-t="story"></p>
+        <p class="note" data-t="note"></p>
+        <div id="plainList"></div>
+      </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
