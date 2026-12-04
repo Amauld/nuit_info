@@ -3,6 +3,7 @@
 
 ### [UPD4] - Info ou Intox sans API
 - Removed Gemini API integration from the reliability checker; it now uses local statistical heuristics only and clearly states that it does not fact-check claims.
+- Confirmed no runtime Gemini imports remain. If a local server still reports the removed `demanderAGemini` export, update the checkout and restart the server to load the current module graph.
 
 ### [UPD1] - 2:00 AM
 - Gemini API key usage (used in the little klippy like top left corner helper).
