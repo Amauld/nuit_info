@@ -1,5 +1,4 @@
 /** Module Info ou Intox : analyse statistique locale + appel Gemini sans historique. */
-import { demanderAGemini } from "../api/chat/chat.js";
 import { getLang, t } from "../i18n.js";
 import { $, clamp } from "../utils.js";
 
@@ -174,8 +173,6 @@ async function runAnalysis() {
 
   const stats = analyzeStatistics(text, lang);
   try {
-    const ai = await demanderAGemini(text, lang);
-    renderResult(combineAnalyses(ai, stats));
   } catch (error) {
     console.warn("Analyse Gemini indisponible, repli statistique :", error);
     const detail = error?.message ? ` (${error.message})` : "";

@@ -1,6 +1,4 @@
 /** Client Gemini sans état : chaque appel est un nouveau chat strictement limité à Info ou Intox. */
-import { ENV } from "../../../.env.js";
-
 const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"];
 
 const RESPONSE_SCHEMA = {
@@ -111,63 +109,16 @@ async function discoverFlashModel() {
   return candidates.find((name) => /flash/i.test(name)) ?? candidates[0] ?? null;
 }
 
-/** Envoie une requête Gemini sans historique, strictement bornée à l'analyse Info ou Intox. */
-export async function demanderAGemini(texte, lang = "fr") {
-  if (typeof texte !== "string" || !texte.trim()) {
-    throw new TypeError("Le texte à analyser est vide");
-  }
-
-  const payload = {
-    systemInstruction: {
-      parts: [{ text: buildSystemInstruction(lang) }],
-    },
-    contents: [
-      {
-        role: "user",
-        parts: [{ text: texte }],
-      },
-    ],
-    generationConfig: {
-      temperature: 0.15,
-      maxOutputTokens: 1200,
-      responseMimeType: "application/json",
-      responseSchema: RESPONSE_SCHEMA,
-    },
-  };
-
-  let data;
-  let lastError;
-
-  for (const model of MODELS) {
-    try {
-      data = await callGemini(model, payload);
-      break;
-    } catch (error) {
-      lastError = error;
-      if (error?.status !== 404) break;
-    }
-  }
-
-  if (!data && lastError?.status === 404) {
-    const discovered = await discoverFlashModel();
-    if (discovered && !MODELS.includes(discovered)) {
-      data = await callGemini(discovered, payload);
-    }
-  }
-
-  if (!data) {
-    throw lastError ?? new Error("Réponse Gemini indisponible");
-  }
-
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+function runAnalysis() {
+  const input = $("mascot-intox-input");
+  const text = input.value.trim();
   if (!text) {
-    throw new Error("Réponse Gemini vide");
+    input.focus();
+    return;
   }
+  renderResult(analyzeStatistics(text, getLang()));
+}
 
-  const cleaned = text
-      .replace(/^```(?:json)?\s*/i, "")
-      .replace(/\s*```$/, "")
-      .trim();
-
-  return normalizeResult(JSON.parse(cleaned));
+export function demanderAGemini(){
+  return 0;
 }
