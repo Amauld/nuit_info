@@ -168,19 +168,7 @@ async function runAnalysis() {
 
   const submit = $("mascot-intox-submit");
   const lang = getLang();
-  submit.disabled = true;
-  submit.textContent = t("intoxAnalyzing");
-
-  const stats = analyzeStatistics(text, lang);
-  try {
-  } catch (error) {
-    console.warn("Analyse Gemini indisponible, repli statistique :", error);
-    const detail = error?.message ? ` (${error.message})` : "";
-    renderResult(stats, `${t("intoxFallbackNotice")}${detail}`);
-  } finally {
-    submit.disabled = false;
-    submit.textContent = t("intoxSubmit");
-  }
+  renderResult(analyzeStatistics(text, lang));
 }
 
 /** Met à jour les libellés du module Info ou Intox selon la langue active. */
