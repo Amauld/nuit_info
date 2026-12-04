@@ -1,10 +1,12 @@
 /** Clavier, souris et tactile. */
 import { canvas, isTouch } from "../scene/core.js";
 import { pickFrame } from "../scene/frames.js";
-import { pixelsPerMetre } from "./scroll.js";
+import { pixelsPerMetre, scrollToRoom } from "./scroll.js";
+import { ROOM_COUNT } from "../scene/dimensions.js";
 import { stopTour } from "./tour.js";
 import { openArchive, closeArchive, stepCard } from "../ui/archive.js";
 import { isPlainOpen, closePlain } from "../ui/plain.js";
+import { isTableOpen, closeTable } from "../casino/table.js";
 import { state } from "../state.js";
 import { damp } from "../utils.js";
 
@@ -26,6 +28,10 @@ export function walkWithKeys(dt) {
 addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
 
+  if (isTableOpen()) {
+    if (key === "escape") closeTable();
+    return;
+  }
   if (isPlainOpen()) {
     if (key === "escape") closePlain();
     return;
@@ -42,6 +48,11 @@ addEventListener("keydown", (event) => {
     event.preventDefault();
     keys.add(key);
     stopTour();
+  }
+  // mode aléatoire : R téléporte devant une salle au hasard
+  if (key === "r" && !event.ctrlKey && !event.metaKey) {
+    stopTour();
+    scrollToRoom(Math.floor(Math.random() * ROOM_COUNT));
   }
   if (key === "e" && typeof state.near === "number" && state.near >= 0) openArchive(state.near);
 });

@@ -18,6 +18,10 @@ let selected = 0; // 0 = l'année, 1…n = une œuvre
 let transition = null;
 let closing = false;
 
+/** Le casino récompense l'exploration. */
+const announceVisit = (index) =>
+  document.dispatchEvent(new CustomEvent("chrono:visit", { detail: YEARS[index].year }));
+
 /** Met en scène l'année (0) ou une de ses œuvres. */
 function select(choice) {
   const room = YEARS[focus.index];
@@ -80,6 +84,7 @@ export function openArchive(index) {
   document.documentElement.style.overflow = "hidden";
   refreshArchive(index, true);
   archiveOpened(index);
+  announceVisit(index);
 
   transition?.kill();
   transition = gsap.timeline().to(focus, { k: 1, duration: 1.4, ease: "power2.inOut" });
@@ -120,6 +125,7 @@ export function swapRoom(index) {
       scrollToProgressNow(p);
       state.target = p;
       refreshArchive(index, true);
+      announceVisit(index);
     })
     .to(focus, { k: 1, duration: 1.6, ease: "power2.inOut" });
   showPanel(transition, "-=.3").add(worksIn, "<");

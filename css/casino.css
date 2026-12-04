@@ -1,0 +1,124 @@
+/* La Table de Lueur : tapis vert, cartes et jetons */
+#casino {
+  z-index: 12; /* au-dessus d'une salle ouverte */
+  background: radial-gradient(ellipse at 50% 30%, #14503a, #061510 75%);
+}
+
+#casino .wrap { max-width: 860px; text-align: center; }
+#casino h2 { font: 700 clamp(30px, 5vw, 46px)/1.1 "PT Serif", Georgia, serif; color: #f4e2c0; }
+#casino .lead { max-width: 60ch; margin: 8px auto 0; color: #cfe3d9; }
+#casino [hidden] { display: none; }
+#casino button:disabled { opacity: .4; cursor: default; }
+
+#score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0; }
+#score div { border: 1px solid #d9b47a55; border-radius: 3px; padding: 8px 4px; background: #0004; }
+#score dt { font-size: 12px; color: #a9c5b8; }
+#score dd { font: 700 22px "PT Serif", Georgia, serif; color: #f4e2c0; font-variant-numeric: tabular-nums; }
+
+.dealer { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+.croupier { position: relative; flex: none; width: 60px; height: 60px; }
+.croupier img { width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--bronze); border-radius: 3px; }
+.croupier i { position: absolute; left: 4px; right: 4px; top: -5px; height: 13px; border-radius: 12px 12px 2px 2px;
+  background: #2fae77; border: 1px solid #7cf29a; }
+.dealer p { min-height: 3em; max-width: 52ch; display: flex; align-items: center; text-align: left; }
+
+#wheel { width: min(360px, 90%); height: auto; }
+.small { font-size: 13px; color: #a9c5b8; margin: 8px 0 12px; }
+
+.gold { min-height: 46px; padding: 10px 26px; border-radius: 3px; background: var(--bronze);
+  color: #120d06; font-weight: 800; }
+
+#question { margin: 6px 0 14px; font-size: 20px; }
+#cardsTable { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; perspective: 1000px; }
+#cardsTable:empty { display: none; }
+
+.playing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 14px 18px;
+  border-radius: 3px;
+  border: 3px solid #d9b47a;
+  background: repeating-linear-gradient(45deg, #fff0 0 9px, #d9b47a14 9px 10px), #f8f3e6;
+  color: #171a26;
+  box-shadow: 0 14px 30px #0008;
+}
+#casino .playing-card:disabled { opacity: 1; }
+.playing-card:hover:not(:disabled) { translate: 0 -6px; }
+.playing-card[aria-pressed="true"] { outline: 4px solid #fff; translate: 0 -8px; }
+.playing-card .suit { position: absolute; top: 8px; left: 12px; font-size: 20px; color: #8f1e2c; }
+.playing-card svg { width: 66px; height: 66px; fill: none; stroke: #1d2b52; stroke-width: 4;
+  stroke-linecap: round; stroke-linejoin: round; }
+.playing-card strong { font-size: 16px; line-height: 1.3; }
+.playing-card .desc { font-size: 13.5px; line-height: 1.45; color: #424859; }
+.playing-card .tip, .playing-card .verdict { margin-top: auto; padding: 5px 10px; border-radius: 3px;
+  font-size: 12px; font-weight: 700; background: #10152a; color: #f4e2c0; }
+.playing-card.intruder { outline: 4px solid #ff6b7a; }
+.playing-card.intruder .verdict { background: #8f1e2c; color: #fff; }
+.playing-card.genuine { filter: saturate(.4) brightness(.8); }
+
+#stakes, #after { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin-top: 20px; }
+#stakeChips { display: flex; gap: 8px; }
+.chip { width: 52px; height: 52px; border-radius: 50%; font-weight: 800;
+  border: 4px dashed #fff; background: #8f1e2c; }
+.chip[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--bronze); }
+#after #visitIntruder, #betRoom { min-height: 46px; padding: 10px 20px; border-radius: 3px; border: 1px solid #d9b47a99; }
+#betRoom { display: inline-block; margin-bottom: 16px; color: var(--bronze); font-weight: 800; }
+
+#casino details { margin: 24px auto 0; max-width: 60ch; text-align: left; font-size: 14px; color: #cfe3d9; }
+#casino summary { cursor: pointer; font-weight: 700; color: #f4e2c0; }
+#casino ul { margin: 8px 0 0 18px; }
+#mute { margin-top: 14px; font-size: 22px; min-width: 46px; min-height: 46px; }
+
+/* jetons dans la frise : souvenir restauré */
+#tl button.restored i { background: #7cf29a; box-shadow: 0 0 8px #7cf29a; }
+
+/* à la table, la mascotte passe croupière (voir .visor) */
+body.at-table #mascot { display: none; }
+
+#toast { left: 50%; top: 78px; translate: -50% 0; z-index: 45; visibility: hidden; opacity: 0;
+  width: max-content; max-width: 92vw; padding: 10px 18px; border-radius: 3px;
+  background: var(--bronze); color: #120d06; font-weight: 800; font-size: 14px; pointer-events: none; }
+
+.falling-chip { position: fixed; top: -40px; z-index: 50; width: 30px; height: 30px; border-radius: 50%;
+  border: 4px dashed #fff; background: hsl(var(--hue) 65% 45%); pointer-events: none; }
+
+@media (max-width: 700px) {
+  #cardsTable { grid-template-columns: 1fr; }
+  #score { grid-template-columns: repeat(2, 1fr); }
+  #tools .pill { padding: 0 10px; }
+  #brand b { font-size: 12px; }
+  #brand { left: 10px; }
+  #tools { right: 8px; gap: 4px; }
+  #lang button { min-width: 32px; }
+}
+
+#tools [hidden] { display: none; }
+
+#brand { pointer-events: auto; } /* easter egg : cinq touchers */
+
+@media (max-width: 700px) {
+  /* cartes en bandeaux : les trois et la mise tiennent presque sur un écran */
+  .playing-card { display: grid; grid-template-columns: 52px 1fr; gap: 2px 12px; padding: 26px 14px 12px; text-align: left; }
+  .playing-card svg { grid-row: span 2; width: 52px; height: 52px; align-self: center; }
+  .playing-card .tip, .playing-card .verdict { grid-column: 1 / -1; justify-self: center; margin-top: 6px; }
+  .playing-card .suit { top: 4px; }
+}
+
+/* bandeau opaque : le contenu qui défile ne passe pas sous les boutons du haut */
+#casino::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 70px;
+  z-index: 1;
+  background: linear-gradient(#0a2519 75%, transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  /* à la table ou dans une salle, le bouton « retour » occupe le coin gauche */
+  #closeCasino { font-size: 13px; padding: 8px 10px; }
+}

@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="css/intro.css" />
     <link rel="stylesheet" href="css/sheets.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/casino.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28' fill='%23c79e59'>♠</text></svg>" />
   </head>
   <body>
     <!-- Scène 3D, et zone de défilement qui fait avancer la caméra -->
@@ -27,6 +29,9 @@
       <div><b>CHRONO</b><small data-t="brand"></small></div>
     </header>
     <div class="ui" id="tools">
+      <button class="pill" id="casinoBtn" hidden>
+        <span aria-hidden="true">♠</span><span class="lbl" data-t="casinoBtn"></span>
+      </button>
       <button class="pill" id="tour" aria-pressed="false">
         <span aria-hidden="true">▶</span><span class="lbl" data-t="tour"></span>
       </button>
@@ -73,7 +78,7 @@
           <button id="mascot-action" type="button" hidden></button>
         </div>
         <div id="mascot-intox-pane" hidden>
-          <textarea id="mascot-intox-input" rows="4"></textarea>
+          <textarea id="mascot-intox-input" rows="4" maxlength="4000"></textarea>
           <div class="intox-demos">
             <span id="mascot-intox-demos-label"></span>
             <button id="intox-demo-fiable" type="button"></button>
@@ -131,6 +136,7 @@
         <p class="stage-hint" data-t="stageHint"></p>
         <div id="works" role="group"></div>
         <p id="caption" aria-live="polite"></p>
+        <button id="betRoom" data-t="casinoBetRoom"></button>
         <div class="nav">
           <button id="prevY" data-t="prevY"></button
           ><button id="nextY" data-t="nextY"></button>
@@ -138,6 +144,53 @@
         <p class="note" data-t="note"></p>
       </div>
     </section>
+    <!-- La Table d’El Gato : le casino des souvenirs -->
+    <section id="casino" class="sheet" role="dialog" aria-modal="true" aria-labelledby="casinoTitle">
+      <button class="close" id="closeCasino" data-t="casinoClose"></button>
+      <div class="wrap">
+        <h2 id="casinoTitle" data-t="casinoTitle"></h2>
+        <p class="lead" data-t="casinoStory"></p>
+        <dl id="score">
+          <div><dt data-t="casinoChips"></dt><dd id="chips">–</dd></div>
+          <div><dt data-t="casinoPot"></dt><dd id="pot">–</dd></div>
+          <div><dt data-t="casinoStreak"></dt><dd id="streak">○○○</dd></div>
+          <div><dt data-t="casinoMemory"></dt><dd id="memory">–</dd></div>
+        </dl>
+        <div class="dealer">
+          <!-- El Gato croupier : le chat de la mascotte avec une visière -->
+          <span class="croupier" aria-hidden="true"><img src="assets/gifs/oo_ee_e_a.gif" alt="" /><i></i></span>
+          <p id="dealer" role="status" aria-live="polite"></p>
+        </div>
+        <div id="wheelZone">
+          <canvas id="wheel" width="480" height="480" aria-hidden="true"></canvas>
+          <p class="small"><span data-t="casinoOdds"></span> <span id="odds"></span></p>
+          <button id="spin" class="gold" data-t="casinoSpin"></button>
+        </div>
+        <h3 id="question"></h3>
+        <div id="cardsTable"></div>
+        <div id="stakes" hidden>
+          <span data-t="casinoStake"></span>
+          <span id="stakeChips"></span>
+          <button id="bet" class="gold" data-t="casinoBet"></button>
+        </div>
+        <div id="after" hidden>
+          <button id="again" class="gold" data-t="casinoAgain"></button>
+          <button id="visitIntruder"></button>
+        </div>
+        <details>
+          <summary data-t="casinoAiTitle"></summary>
+          <p data-t="casinoAiExplain"></p>
+          <ul>
+            <li><span data-t="casinoAiTrust"></span> <b id="aiTrust">–</b></li>
+            <li><span data-t="casinoAiBluff"></span> <b id="aiBluff">–</b></li>
+            <li><span data-t="casinoAiRounds"></span> <b id="aiRounds">–</b></li>
+          </ul>
+        </details>
+        <p class="note" data-t="casinoNoMoney"></p>
+        <button id="mute" type="button">🔊</button>
+      </div>
+    </section>
+    <div class="ui" id="toast" role="status"></div>
     <!-- Version texte, utilisable sans 3D -->
     <section
       id="plain"

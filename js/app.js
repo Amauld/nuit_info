@@ -16,6 +16,7 @@ import { refreshHud } from "./ui/hud.js";
 import { refreshArchive } from "./ui/archive.js";
 import { refreshMascot, startMascot } from "./ui/mascot.js";
 import { startLoop } from "./loop.js";
+import { startCasino } from "./casino/index.js";
 import { $ } from "./utils.js";
 
 /** Redessine tout ce qui contient du texte (au démarrage et à chaque langue). */
@@ -52,6 +53,7 @@ function enterMuseum() {
       onComplete: () => {
         $("intro").remove();
         startMascot();
+        startCasino();
       },
     })
     .from("#brand, #tl, #hint", { opacity: 0, stagger: 0.08, duration: 0.7 }, "<.3");

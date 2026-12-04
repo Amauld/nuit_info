@@ -1,23 +1,16 @@
 /**
- * Liste des salles, dans l'ordre de la visite.
- * Ajouter une année = créer years/AAAA.js puis l'ajouter ici. Tout le reste suit.
+ * Les salles, lues depuis data/years/*.json (aussi utilisées par le serveur Python).
+ * Ajouter une année = créer data/years/AAAA.json et l'inscrire dans index.json.
  */
-import y2026 from "./years/2026.js";
-import y2028 from "./years/2028.js";
-import y2030 from "./years/2030.js";
-import y2031 from "./years/2031.js";
-import y2033 from "./years/2033.js";
-import y2035 from "./years/2035.js";
-import y2036 from "./years/2036.js";
-import y2038 from "./years/2038.js";
-import y2040 from "./years/2040.js";
-import y2042 from "./years/2042.js";
-import y2044 from "./years/2044.js";
-import y2046 from "./years/2046.js";
+const load = async (name) => {
+  const response = await fetch(new URL(`../../data/years/${name}.json`, import.meta.url));
+  if (!response.ok) throw new Error(`Salle introuvable : ${name}`);
+  return response.json();
+};
 
-export const YEARS = [
-  y2026, y2028, y2030, y2031, y2033, y2035, y2036, y2038, y2040, y2042, y2044, y2046,
-]
+const list = await load("index");
+
+export const YEARS = (await Promise.all(list.map(load)))
   .sort((a, b) => a.year - b.year)
   // variantes translucides de la couleur (halos et fonds)
   .map((room) => ({ ...room, glow: room.color + "99", tint: room.color + "33" }));

@@ -1,4 +1,5 @@
 /** Module Info ou Intox : analyse statistique locale + appel Gemini sans historique. */
+import { demanderAGemini } from "../api/chat/chat.js";
 import { getLang, t } from "../i18n.js";
 import { $, clamp } from "../utils.js";
 
@@ -168,7 +169,17 @@ async function runAnalysis() {
 
   const submit = $("mascot-intox-submit");
   const lang = getLang();
-  renderResult(analyzeStatistics(text, lang));
+  const stats = analyzeStatistics(text, lang);
+  submit.disabled = true;
+  submit.textContent = "…";
+  try {
+    renderResult(combineAnalyses(await demanderAGemini(text, lang), stats));
+  } catch (error) {
+    console.warn("Analyse IA indisponible :", error.message);
+    renderResult(stats);
+  }
+  submit.disabled = false;
+  submit.textContent = t("intoxSubmit");
 }
 
 /** Met à jour les libellés du module Info ou Intox selon la langue active. */

@@ -25,3 +25,8 @@
 - Replaced the mascot icon (`index.html`, `css/mascot.css`, `js/ui/mascot.js`) with the cat GIF frozen on its first frame via `<canvas>` at rest and animated on hover/focus.
 - Full 2010 sharp artistic direction overhaul across UI and 3D museum (`index.html`, `css/base.css`, `css/intro.css`, `css/chrome.css`, `css/mascot.css`, `css/sheets.css`, `css/responsive.css`, `js/app.js`, `js/ui/hud.js`, `js/ui/stage.js`, `js/scene/*.js`): sharp `1px–3px` borders, `PT Serif` / `PT Sans` typography, and unified charcoal-slate (`#15171c`–`#262a33`) + muted brass (`#c79e59`) palette inside and outside the museum.
 - Renamed helper persona to **El Gato** (`js/data/locales/fr.js`, `js/data/locales/en.js`).
+
+### [UPD4] - 5:30 AM
+- Casino « La table d’El Gato » : `casino/`, `js/casino/`, `css/casino.css`, serveur `server.py`, tests.
+- Gemini réellement appelé, via le serveur (`casino/gemini.py`) ; la clé n’est plus dans le navigateur.
+- Années déplacées en JSON dans `data/years/`.
