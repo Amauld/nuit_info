@@ -1,5 +1,4 @@
-/** Module Info ou Intox : analyse statistique locale + appel Gemini sans historique. */
-import { demanderAGemini } from "../api/chat/chat.js";
+/** Module Info ou Intox : analyse statistique locale uniquement. */
 import { getLang, t } from "../i18n.js";
 import { $, clamp } from "../utils.js";
 
@@ -67,38 +66,13 @@ function analyzeStatistics(text, lang) {
 
   const verdict = score >= 70 ? "fiable" : score >= 40 ? "douteux" : "intox";
   const explication = lang === "en"
-    ? "Statistical estimate based on source markers, tone neutrality, and sensationalist triggers (AI unavailable)."
-    : "Estimation statistique fondée sur la présence de sources, la neutralité du ton et les marqueurs sensationnalistes (IA indisponible).";
+    ? "Heuristic estimate based on source markers, tone, and sensationalist triggers."
+    : "Estimation heuristique fondée sur la présence de sources, le ton et les marqueurs sensationnalistes.";
   const incertain = lang === "en"
     ? "Automated indicators cannot verify factual truth on their own; check primary sources."
     : "Les indices automatiques ne vérifient pas les faits sur le fond : un recoupement avec des sources primaires reste indispensable.";
 
-  return { verdict, score, criteres, indices, explication, incertain, source: "stats" };
-}
-
-function combineAnalyses(ai, stats) {
-  if (ai.verdict === "hors_sujet") {
-    return { ...ai, indices: [...ai.indices, ...stats.indices.slice(0, 1)], source: "ai+stats" };
-  }
-  // Pondération explicable : 70 % évaluation Gemini + 30 % indicateurs statistiques locaux
-  const blend = (a, b) => Math.round(a * 0.7 + b * 0.3);
-  const criteres = {
-    sources: blend(ai.criteres.sources, stats.criteres.sources),
-    ton: blend(ai.criteres.ton, stats.criteres.ton),
-    logique: blend(ai.criteres.logique, stats.criteres.logique),
-    verifiabilite: blend(ai.criteres.verifiabilite, stats.criteres.verifiabilite),
-  };
-  const score = criteres.sources + criteres.ton + criteres.logique + criteres.verifiabilite;
-  const verdict = score >= 70 ? "fiable" : score >= 40 ? "douteux" : "intox";
-  return {
-    verdict,
-    score,
-    criteres,
-    indices: [...ai.indices, stats.indices[0]].slice(0, 4),
-    explication: ai.explication,
-    incertain: ai.incertain,
-    source: "ai+stats",
-  };
+  return { verdict, score, criteres, indices, explication, incertain };
 }
 
 function el(tag, className, text) {
@@ -155,11 +129,10 @@ function renderResult(result, warning = "") {
     box.appendChild(unc);
   }
 
-  const methodKey = result.source === "ai+stats" ? "intoxMethodAI" : "intoxMethodStats";
-  box.appendChild(el("p", "intox-method", t(methodKey)));
+  box.appendChild(el("p", "intox-method", t("intoxMethodStats")));
 }
 
-async function runAnalysis() {
+function runAnalysis() {
   const input = $("mascot-intox-input");
   const text = input.value.trim();
   if (!text) {
@@ -167,23 +140,8 @@ async function runAnalysis() {
     return;
   }
 
-  const submit = $("mascot-intox-submit");
   const lang = getLang();
-  submit.disabled = true;
-  submit.textContent = t("intoxAnalyzing");
-
-  const stats = analyzeStatistics(text, lang);
-  try {
-    const ai = await demanderAGemini(text, lang);
-    renderResult(combineAnalyses(ai, stats));
-  } catch (error) {
-    console.warn("Analyse Gemini indisponible, repli statistique :", error);
-    const detail = error?.message ? ` (${error.message})` : "";
-    renderResult(stats, `${t("intoxFallbackNotice")}${detail}`);
-  } finally {
-    submit.disabled = false;
-    submit.textContent = t("intoxSubmit");
-  }
+  renderResult(analyzeStatistics(text, lang));
 }
 
 /** Met à jour les libellés du module Info ou Intox selon la langue active. */

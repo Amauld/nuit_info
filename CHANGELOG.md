@@ -1,6 +1,9 @@
 # UPDATES LIST
 **After big refactor (alias big fix) (alias claude pls stop making shit like that)**
 
+### [UPD4] - Info ou Intox sans API
+- Removed Gemini API integration from the reliability checker; it now uses local statistical heuristics only and clearly states that it does not fact-check claims.
+
 ### [UPD1] - 2:00 AM
 - Gemini API key usage (used in the little klippy like top left corner helper).
 - Integrating API key and AI answer in the helper. 
